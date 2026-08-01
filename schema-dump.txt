@@ -1,0 +1,498 @@
+
+### activity_comments
+  id | varchar(36) | PRI | NOT NULL | 
+  activityId | varchar(36) | MUL | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  content | text |  | NOT NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### activity_feed
+  id | varchar(36) | PRI | NOT NULL | 
+  type | enum('post','promotion','story','reel','video','live','discount','event','service','price_drop','flash_sale') |  | NULL | DEF:post
+  businessId | varchar(36) | MUL | NOT NULL | 
+  hotelId | varchar(36) |  | NULL | 
+  title | varchar(255) |  | NULL | 
+  content | text |  | NULL | 
+  image | varchar(500) |  | NULL | 
+  video | varchar(500) |  | NULL | 
+  link | varchar(500) |  | NULL | 
+  isLive | tinyint(1) |  | NULL | DEF:0
+  liveUrl | varchar(500) |  | NULL | 
+  likesCount | int |  | NULL | DEF:0
+  commentsCount | int |  | NULL | DEF:0
+  sharesCount | int |  | NULL | DEF:0
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### activity_likes
+  id | varchar(36) | PRI | NOT NULL | 
+  activityId | varchar(36) | MUL | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### activity_views
+  id | varchar(36) | PRI | NOT NULL | 
+  activityId | varchar(36) | MUL | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### advertisements
+  id | varchar(36) | PRI | NOT NULL | 
+  title | varchar(255) |  | NOT NULL | 
+  content | text |  | NULL | 
+  image | varchar(500) |  | NULL | 
+  link | varchar(500) |  | NULL | 
+  hotelId | varchar(36) | MUL | NULL | 
+  placement | varchar(50) |  | NULL | DEF:banner
+  startDate | datetime |  | NULL | 
+  endDate | datetime |  | NULL | 
+  isActive | tinyint(1) |  | NULL | DEF:1
+  clicks | int |  | NULL | DEF:0
+  impressions | int |  | NULL | DEF:0
+
+### bookings
+  id | varchar(36) | PRI | NOT NULL | 
+  bookingNumber | varchar(20) | UNI | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  hotelId | varchar(36) | MUL | NOT NULL | 
+  roomId | varchar(36) | MUL | NOT NULL | 
+  checkIn | date |  | NOT NULL | 
+  checkOut | date |  | NOT NULL | 
+  guests | json |  | NULL | 
+  nights | int |  | NULL | DEF:1
+  totalPrice | decimal(10,2) |  | NOT NULL | 
+  taxes | decimal(10,2) |  | NULL | DEF:0.00
+  discount | decimal(10,2) |  | NULL | DEF:0.00
+  status | enum('pending','confirmed','checked_in','checked_out','cancelled','refunded') |  | NULL | DEF:pending
+  paymentStatus | enum('pending','paid','partial','failed','refunded') |  | NULL | DEF:pending
+  paymentMethod | varchar(50) |  | NULL | 
+  specialRequests | text |  | NULL | 
+  qrCode | varchar(500) |  | NULL | 
+  invoiceUrl | varchar(500) |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  updatedAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  escrowStatus | enum('held','released','disputed','refunded') |  | NULL | 
+  releaseDate | datetime |  | NULL | 
+
+### business_follows
+  id | varchar(36) | PRI | NOT NULL | 
+  followerId | varchar(36) | MUL | NOT NULL | 
+  businessId | varchar(36) | MUL | NOT NULL | 
+  isMuted | tinyint(1) |  | NULL | DEF:0
+  isBlocked | tinyint(1) |  | NULL | DEF:0
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### deals
+  id | varchar(36) | PRI | NOT NULL | 
+  title | varchar(255) |  | NOT NULL | 
+  description | text |  | NULL | 
+  discount | decimal(5,2) |  | NOT NULL | 
+  hotelId | varchar(36) | MUL | NULL | 
+  validFrom | datetime |  | NULL | 
+  validTo | datetime |  | NULL | 
+  code | varchar(50) |  | NULL | 
+  image | varchar(500) |  | NULL | 
+
+### destinations
+  id | varchar(36) | PRI | NOT NULL | 
+  name | varchar(255) |  | NOT NULL | 
+  country | varchar(100) |  | NULL | 
+  image | varchar(500) |  | NULL | 
+  hotelCount | int |  | NULL | DEF:0
+  description | text |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### disputes
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  bookingId | varchar(36) | MUL | NULL | 
+  subject | varchar(255) |  | NOT NULL | 
+  description | text |  | NULL | 
+  status | enum('open','in_progress','resolved','closed') |  | NULL | DEF:open
+  priority | enum('low','medium','high','urgent') |  | NULL | DEF:medium
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  updatedAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### employees
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) |  | NOT NULL | 
+  userId | varchar(36) |  | NULL | 
+  name | varchar(255) |  | NOT NULL | 
+  position | varchar(100) |  | NULL | 
+  department | varchar(100) |  | NULL | 
+  email | varchar(255) |  | NULL | 
+  phone | varchar(50) |  | NULL | 
+  salary | decimal(10,2) |  | NULL | 
+  hireDate | date |  | NULL | 
+  status | enum('active','inactive','terminated') |  | NULL | DEF:active
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### escrow
+  id | varchar(36) | PRI | NOT NULL | 
+  bookingId | varchar(36) | UNI | NOT NULL | 
+  hotelId | varchar(36) |  | NOT NULL | 
+  customerId | varchar(36) |  | NOT NULL | 
+  totalAmount | decimal(10,2) |  | NOT NULL | 
+  commissionRate | decimal(5,2) |  | NULL | DEF:10.00
+  commissionAmount | decimal(10,2) |  | NULL | DEF:0.00
+  ownerAmount | decimal(10,2) |  | NULL | DEF:0.00
+  status | enum('held','released','disputed','refunded','partial_refund') |  | NULL | DEF:held
+  heldAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  releaseDate | datetime |  | NULL | 
+  releasedAt | datetime |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  updatedAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### hotel_documents
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) |  | NOT NULL | 
+  type | enum('business_registration','hotel_license','tax_number','owner_id','company_logo') |  | NOT NULL | 
+  fileUrl | varchar(500) |  | NOT NULL | 
+  fileName | varchar(255) |  | NULL | 
+  status | enum('pending','approved','rejected') |  | NULL | DEF:pending
+  adminNotes | text |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### hotel_follows
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  hotelId | varchar(36) | MUL | NOT NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### hotel_images
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) | MUL | NOT NULL | 
+  url | varchar(500) |  | NOT NULL | 
+  alt | varchar(255) |  | NULL | 
+  type | enum('exterior','interior','room','amenity','dining','spa') |  | NULL | DEF:interior
+
+### hotel_likes
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  hotelId | varchar(36) | MUL | NOT NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### hotel_policies
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) | MUL | NOT NULL | 
+  title | varchar(255) |  | NOT NULL | 
+  description | text |  | NULL | 
+  category | enum('cancellation','check_in','check_out','children','pets','smoking','payment','other') |  | NULL | DEF:other
+
+### hotel_services
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) | MUL | NOT NULL | 
+  name | varchar(255) |  | NOT NULL | 
+  description | text |  | NULL | 
+  price | decimal(10,2) |  | NULL | DEF:0.00
+  image | varchar(500) |  | NULL | 
+  video | varchar(500) |  | NULL | 
+  category | enum('restaurant','spa','gym','pool','conference','airport_pickup','car_rental','breakfast','lunch','dinner','bar','wedding','meeting','tour','taxi','laundry','other') |  | NULL | DEF:other
+  isAvailable | tinyint(1) |  | NULL | DEF:1
+  workingHours | varchar(100) |  | NULL | 
+  maxGuests | int |  | NULL | DEF:10
+  reservationRequired | tinyint(1) |  | NULL | DEF:1
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### hotels
+  id | varchar(36) | PRI | NOT NULL | 
+  name | varchar(255) |  | NOT NULL | 
+  slug | varchar(255) | UNI | NOT NULL | 
+  description | text |  | NULL | 
+  shortDescription | varchar(500) |  | NULL | 
+  starRating | int |  | NULL | DEF:3
+  rating | decimal(2,1) |  | NULL | DEF:0.0
+  reviewCount | int |  | NULL | DEF:0
+  address | varchar(500) |  | NULL | 
+  city | varchar(100) |  | NULL | 
+  country | varchar(100) |  | NULL | 
+  latitude | decimal(10,8) |  | NULL | 
+  longitude | decimal(11,8) |  | NULL | 
+  coverImage | varchar(500) |  | NULL | 
+  amenities | json |  | NULL | 
+  ownerId | varchar(36) | MUL | NULL | 
+  isFeatured | tinyint(1) |  | NULL | DEF:0
+  isVerified | tinyint(1) |  | NULL | DEF:0
+  startingPrice | decimal(10,2) |  | NULL | DEF:0.00
+  discount | decimal(5,2) |  | NULL | DEF:0.00
+  virtualTourUrl | varchar(500) |  | NULL | 
+  videoUrl | varchar(500) |  | NULL | 
+  website | varchar(500) |  | NULL | 
+  phone | varchar(50) |  | NULL | 
+  email | varchar(255) |  | NULL | 
+  checkInTime | varchar(10) |  | NULL | DEF:14:00
+  checkOutTime | varchar(10) |  | NULL | DEF:11:00
+  nearbyAttractions | json |  | NULL | 
+  followersCount | int |  | NULL | DEF:0
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  updatedAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  category | varchar(50) |  | NULL | DEF:hotel
+  hotelType | varchar(50) |  | NULL | DEF:standard
+  facilities | json |  | NULL | 
+  services | json |  | NULL | 
+  province | varchar(100) |  | NULL | 
+  district | varchar(100) |  | NULL | 
+  cell | varchar(100) |  | NULL | 
+  sector | varchar(100) |  | NULL | 
+  village | varchar(100) |  | NULL | 
+  googleMapUrl | varchar(500) |  | NULL | 
+  businessRegNo | varchar(100) |  | NULL | 
+  hotelLicense | varchar(255) |  | NULL | 
+  taxNumber | varchar(100) |  | NULL | 
+  ownerIdCard | varchar(255) |  | NULL | 
+  companyLogo | varchar(500) |  | NULL | 
+  status | enum('pending_verification','pending_review','active','rejected','changes_requested') |  | NULL | DEF:pending_verification
+  rejectionReason | text |  | NULL | 
+  logo | varchar(500) |  | NULL | 
+
+### housekeeping
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) |  | NOT NULL | 
+  roomId | varchar(36) |  | NULL | 
+  assignedTo | varchar(255) |  | NULL | 
+  status | enum('pending','in_progress','completed','inspected') |  | NULL | DEF:pending
+  priority | enum('low','medium','high','urgent') |  | NULL | DEF:medium
+  notes | text |  | NULL | 
+  scheduledDate | date |  | NULL | 
+  completedAt | datetime |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### maintenance
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) |  | NOT NULL | 
+  roomId | varchar(36) |  | NULL | 
+  title | varchar(255) |  | NOT NULL | 
+  description | text |  | NULL | 
+  category | varchar(100) |  | NULL | 
+  priority | enum('low','medium','high','urgent') |  | NULL | DEF:medium
+  status | enum('reported','assigned','in_progress','completed','cancelled') |  | NULL | DEF:reported
+  assignedTo | varchar(255) |  | NULL | 
+  cost | decimal(10,2) |  | NULL | 
+  reportedBy | varchar(36) |  | NULL | 
+  completedAt | datetime |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### messages
+  id | varchar(36) | PRI | NOT NULL | 
+  senderId | varchar(36) | MUL | NOT NULL | 
+  receiverId | varchar(36) | MUL | NOT NULL | 
+  content | text |  | NOT NULL | 
+  isRead | tinyint(1) |  | NULL | DEF:0
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### notifications
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  type | varchar(50) |  | NULL | 
+  title | varchar(255) |  | NOT NULL | 
+  message | text |  | NULL | 
+  data | json |  | NULL | 
+  isRead | tinyint(1) |  | NULL | DEF:0
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  channel | enum('email','sms','push','in_app') |  | NULL | DEF:in_app
+
+### payments
+  id | varchar(36) | PRI | NOT NULL | 
+  bookingId | varchar(36) | MUL | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  amount | decimal(10,2) |  | NOT NULL | 
+  method | varchar(50) |  | NOT NULL | 
+  status | enum('pending','completed','failed','refunded') |  | NULL | DEF:pending
+  transactionId | varchar(255) |  | NULL | 
+  metadata | json |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### platform_settings
+  id | varchar(36) | PRI | NOT NULL | 
+  settingKey | varchar(100) | UNI | NOT NULL | 
+  settingValue | text |  | NULL | 
+  description | varchar(500) |  | NULL | 
+  updatedBy | varchar(36) |  | NULL | 
+  updatedAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### reviews
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  hotelId | varchar(36) | MUL | NOT NULL | 
+  bookingId | varchar(36) | MUL | NULL | 
+  rating | int |  | NOT NULL | 
+  title | varchar(255) |  | NULL | 
+  comment | text |  | NULL | 
+  pros | text |  | NULL | 
+  cons | text |  | NULL | 
+  images | json |  | NULL | 
+  videos | json |  | NULL | 
+  helpfulCount | int |  | NULL | DEF:0
+  ownerReply | text |  | NULL | 
+  ownerReplyDate | datetime |  | NULL | 
+  isVerified | tinyint(1) |  | NULL | DEF:0
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  cleanlinessRating | tinyint |  | NULL | 
+  staffRating | tinyint |  | NULL | 
+  comfortRating | tinyint |  | NULL | 
+  foodRating | tinyint |  | NULL | 
+  valueRating | tinyint |  | NULL | 
+  locationRating | tinyint |  | NULL | 
+  isApproved | tinyint(1) |  | NULL | DEF:1
+
+### room_date_inventory
+  id | varchar(36) | PRI | NOT NULL | 
+  roomId | varchar(36) | MUL | NOT NULL | 
+  date | date |  | NOT NULL | 
+  isAvailable | tinyint(1) |  | NULL | DEF:1
+  price | decimal(10,2) |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### room_images
+  id | varchar(36) | PRI | NOT NULL | 
+  roomId | varchar(36) | MUL | NOT NULL | 
+  url | varchar(500) |  | NOT NULL | 
+  alt | varchar(255) |  | NULL | 
+  type | enum('exterior','interior','room','amenity','dining','spa') |  | NULL | DEF:room
+
+### room_inventory
+  id | varchar(36) | PRI | NOT NULL | 
+  roomId | varchar(36) | MUL | NOT NULL | 
+  date | date |  | NOT NULL | 
+  availableCount | int |  | NULL | DEF:1
+  price | decimal(10,2) |  | NULL | 
+  isAvailable | tinyint(1) |  | NULL | DEF:1
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### rooms
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) | MUL | NOT NULL | 
+  name | varchar(255) |  | NOT NULL | 
+  description | text |  | NULL | 
+  type | varchar(100) |  | NULL | 
+  size | int |  | NULL | 
+  capacity | int |  | NULL | DEF:2
+  bedType | varchar(100) |  | NULL | 
+  bathroom | varchar(100) |  | NULL | 
+  price | decimal(10,2) |  | NOT NULL | 
+  discount | decimal(5,2) |  | NULL | DEF:0.00
+  taxes | decimal(10,2) |  | NULL | DEF:0.00
+  amenities | json |  | NULL | 
+  isAvailable | tinyint(1) |  | NULL | DEF:1
+  availableCount | int |  | NULL | DEF:1
+  maxGuests | int |  | NULL | DEF:2
+  floor | int |  | NULL | DEF:1
+  view | varchar(100) |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  weekendPrice | decimal(10,2) |  | NULL | 
+  holidayPrice | decimal(10,2) |  | NULL | 
+  bathrooms | int |  | NULL | DEF:1
+  videoUrl | varchar(500) |  | NULL | 
+  availability | json |  | NULL | 
+
+### service_reservations
+  id | varchar(36) | PRI | NOT NULL | 
+  hotelId | varchar(36) |  | NOT NULL | 
+  userId | varchar(36) |  | NOT NULL | 
+  bookingId | varchar(36) |  | NULL | 
+  serviceName | varchar(255) |  | NOT NULL | 
+  description | text |  | NULL | 
+  price | decimal(10,2) |  | NULL | 
+  date | date |  | NULL | 
+  time | time |  | NULL | 
+  status | enum('pending','confirmed','completed','cancelled') |  | NULL | DEF:pending
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### subscription_payments
+  id | varchar(36) | PRI | NOT NULL | 
+  subscriptionId | varchar(36) |  | NOT NULL | 
+  userId | varchar(36) |  | NOT NULL | 
+  amount | decimal(10,2) |  | NOT NULL | 
+  method | varchar(50) |  | NULL | 
+  status | enum('pending','completed','failed','refunded') |  | NULL | DEF:pending
+  transactionId | varchar(255) |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### subscription_plans
+  id | varchar(36) | PRI | NOT NULL | 
+  name | varchar(100) |  | NOT NULL | 
+  description | text |  | NULL | 
+  price | decimal(10,2) |  | NOT NULL | 
+  durationDays | int |  | NULL | DEF:30
+  features | json |  | NULL | 
+  isActive | tinyint(1) |  | NULL | DEF:1
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### subscriptions
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  plan | varchar(50) |  | NULL | DEF:free
+  status | enum('active','cancelled','expired') |  | NULL | DEF:active
+  startDate | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  endDate | datetime |  | NULL | 
+  price | decimal(10,2) |  | NULL | DEF:0.00
+
+### support_ticket_messages
+  id | varchar(36) | PRI | NOT NULL | 
+  ticketId | varchar(36) |  | NOT NULL | 
+  userId | varchar(36) |  | NOT NULL | 
+  message | text |  | NOT NULL | 
+  isStaff | tinyint(1) |  | NULL | DEF:0
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### support_tickets
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) | MUL | NOT NULL | 
+  subject | varchar(255) |  | NOT NULL | 
+  description | text |  | NULL | 
+  status | enum('open','in_progress','resolved','closed') |  | NULL | DEF:open
+  priority | enum('low','medium','high') |  | NULL | DEF:medium
+  category | varchar(100) |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  updatedAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### users
+  id | varchar(36) | PRI | NOT NULL | 
+  email | varchar(255) | UNI | NOT NULL | 
+  password | varchar(255) |  | NOT NULL | 
+  name | varchar(255) |  | NOT NULL | 
+  phone | varchar(50) |  | NULL | 
+  avatar | varchar(500) |  | NULL | 
+  role | enum('user','hotel_owner','admin') |  | NULL | DEF:user
+  isVerified | tinyint(1) |  | NULL | DEF:0
+  verificationToken | varchar(255) |  | NULL | 
+  resetPasswordToken | varchar(255) |  | NULL | 
+  resetPasswordExpires | datetime |  | NULL | 
+  refreshToken | varchar(255) |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  updatedAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+  emailOtp | varchar(10) |  | NULL | 
+  phoneOtp | varchar(10) |  | NULL | 
+  emailOtpExpires | datetime |  | NULL | 
+  phoneOtpExpires | datetime |  | NULL | 
+  isEmailVerified | tinyint(1) |  | NULL | DEF:0
+  isPhoneVerified | tinyint(1) |  | NULL | DEF:0
+
+### wallet_transactions
+  id | varchar(36) | PRI | NOT NULL | 
+  walletId | varchar(36) | MUL | NOT NULL | 
+  type | enum('credit','debit') |  | NOT NULL | 
+  amount | decimal(10,2) |  | NOT NULL | 
+  description | varchar(500) |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
+
+### wallets
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) | UNI | NOT NULL | 
+  balance | decimal(10,2) |  | NULL | DEF:0.00
+  currency | varchar(10) |  | NULL | DEF:USD
+  pendingBalance | decimal(10,2) |  | NULL | DEF:0.00
+  releasedBalance | decimal(10,2) |  | NULL | DEF:0.00
+  totalCommission | decimal(10,2) |  | NULL | DEF:0.00
+
+### withdrawals
+  id | varchar(36) | PRI | NOT NULL | 
+  userId | varchar(36) |  | NOT NULL | 
+  amount | decimal(10,2) |  | NOT NULL | 
+  method | enum('mtn_momo','airtel_money','bank_transfer') |  | NOT NULL | 
+  accountNumber | varchar(100) |  | NOT NULL | 
+  accountName | varchar(255) |  | NULL | 
+  status | enum('pending','processing','completed','failed') |  | NULL | DEF:pending
+  processedBy | varchar(36) |  | NULL | 
+  processedAt | datetime |  | NULL | 
+  failureReason | text |  | NULL | 
+  createdAt | datetime |  | NULL | DEF:CURRENT_TIMESTAMP
